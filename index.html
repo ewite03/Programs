@@ -1,57 +1,79 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Calculation of Two Numbers</title>
+    <title>Math Calculations</title>
 </head>
 <body>
-    <h2>Calculate (Add, Subtract, Multiply, Divide) Two Numbers</h2>
 
-    <input type="number" id="num1" placeholder="Enter first number">
-    <input type="number" id="num2" placeholder="Enter second number">
-    
-    <br><br>
+    <h1>Math Calculations</h1>
 
-    <button onclick="calculate('add')">Add</button>
-    <button onclick="calculate('subtract')">Subtract</button>
-    <button onclick="calculate('multiply')">Multiply</button>
-    <button onclick="calculate('divide')">Divide</button>
+    <h2>Addition of Two Numbers</h2>
+    <input type="number" id="addNum1" placeholder="Enter first number">
+    <input type="number" id="addNum2" placeholder="Enter second number">
+    <button onclick="addition()">Add</button>
+    <p>Result: <span id="addResult"></span></p>
 
-    <p>Result: <span id="result"></span></p>
+    <hr>
+
+    <h2>Subtraction of Two Numbers</h2>
+    <input type="number" id="subNum1" placeholder="Enter first number">
+    <input type="number" id="subNum2" placeholder="Enter second number">
+    <button onclick="subtraction()">Subtract</button>
+    <p>Result: <span id="subResult"></span></p>
+
+    <hr>
+
+    <h2>Multiplication of Two Numbers</h2>
+    <input type="number" id="mulNum1" placeholder="Enter first number">
+    <input type="number" id="mulNum2" placeholder="Enter second number">
+    <button onclick="multiplication()">Multiply</button>
+    <p>Result: <span id="mulResult"></span></p>
+
+    <hr>
+
+    <h2>Division of Two Numbers</h2>
+    <input type="number" id="divNum1" placeholder="Enter first number">
+    <input type="number" id="divNum2" placeholder="Enter second number">
+    <button onclick="division()">Divide</button>
+    <p>Result: <span id="divResult"></span></p>
 
     <script>
-        function calculate(operation) {
-            let num1 = parseFloat(document.getElementById('num1').value);
-            let num2 = parseFloat(document.getElementById('num2').value);
-            let result;
 
-            if (isNaN(num1) || isNaN(num2)) {
-                document.getElementById('result').textContent = "Please enter valid numbers.";
-                return;
-            }
-
-            switch (operation) {
-                case 'add':
-                    result = num1 + num2;
-                    break;
-                case 'subtract':
-                    result = num1 - num2;
-                    break;
-                case 'multiply':
-                    result = num1 * num2;
-                    break;
-                case 'divide':
-                    if (num2 === 0) {
-                        document.getElementById('result').textContent = "Cannot divide by zero.";
-                        return;
-                    }
-                    result = num1 / num2;
-                    break;
-                default:
-                    result = "Invalid operation";
-            }
-
-            document.getElementById('result').textContent = result;
+        function addition() {
+            let n1 = parseFloat(document.getElementById('addNum1').value);
+            let n2 = parseFloat(document.getElementById('addNum2').value);
+            document.getElementById('addResult').textContent =
+                (isNaN(n1) || isNaN(n2)) ? "Enter valid numbers." : n1 + n2;
         }
+
+        function subtraction() {
+            let n1 = parseFloat(document.getElementById('subNum1').value);
+            let n2 = parseFloat(document.getElementById('subNum2').value);
+            document.getElementById('subResult').textContent =
+                (isNaN(n1) || isNaN(n2)) ? "Enter valid numbers." : n1 - n2;
+        }
+
+        function multiplication() {
+            let n1 = parseFloat(document.getElementById('mulNum1').value);
+            let n2 = parseFloat(document.getElementById('mulNum2').value);
+            document.getElementById('mulResult').textContent =
+                (isNaN(n1) || isNaN(n2)) ? "Enter valid numbers." : n1 * n2;
+        }
+
+        function division() {
+            let n1 = parseFloat(document.getElementById('divNum1').value);
+            let n2 = parseFloat(document.getElementById('divNum2').value);
+
+            if (isNaN(n1) || isNaN(n2)) {
+                document.getElementById('divResult').textContent = "Enter valid numbers.";
+            } else if (n2 === 0) {
+                document.getElementById('divResult').textContent = "Cannot divide by zero.";
+            } else {
+                document.getElementById('divResult').textContent = n1 / n2;
+            }
+        }
+
     </script>
+
 </body>
 </html>
